@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { Award, Bell, Check, Folder, LogOut, Trash2 } from 'lucide-preact';
+import { Award, Bell, Check, Folder, KeyRound, LogOut, Trash2 } from 'lucide-preact';
 import { useStore } from '../lib/store';
 import { api } from '../lib/api';
 import type { Profil, Statut } from '../lib/types';
@@ -133,6 +133,7 @@ export function SettingsPage() {
             </div>
             <div class="flex flex-wrap items-end gap-3">
               <button type="button" class="btn-secondary" onClick={() => api.signOut()}><LogOut size={18} /> Se déconnecter</button>
+              <a href="/reinitialisation" class="btn-secondary"><KeyRound size={18} /> Changer mon mot de passe</a>
               <span class="flex-1" />
               <Field label="Tape SUPPRIMER pour confirmer">
                 <input class="input w-56" value={confirm} onInput={(e) => setConfirm(e.currentTarget.value)} />

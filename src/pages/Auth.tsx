@@ -1,18 +1,11 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { BookOpen, Check, Eye, EyeOff, Lock, Mail, Share2, Sparkles, Award, Plus, User } from 'lucide-preact';
+import { useLocation } from 'preact-iso';
+import { BookOpen, Check, CircleCheck, Eye, EyeOff, Lock, Mail, Share2, Sparkles, Award, Plus, User } from 'lucide-preact';
 import { api } from '../lib/api';
+import { useStore } from '../lib/store';
 import type { Statut } from '../lib/types';
 import { ErrorText, Logo } from '../components/ui';
-
-const GoogleIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
-    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
-    <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
-    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
-  </svg>
-);
 
 function AuthLayout({ children }: { children: ComponentChildren }) {
   return (
@@ -76,18 +69,6 @@ function Separator() {
     <div class="flex items-center gap-3.5 text-[15px] text-muted">
       <span class="h-px flex-1 bg-line" /> ou <span class="h-px flex-1 bg-line" />
     </div>
-  );
-}
-
-function GoogleButton({ onError }: { onError(m: string): void }) {
-  return (
-    <button
-      type="button"
-      class="btn-secondary h-[52px] w-full text-base"
-      onClick={() => api.signInWithGoogle().catch((e: Error) => onError(e.message))}
-    >
-      <GoogleIcon /> Continuer avec Google
-    </button>
   );
 }
 
@@ -163,15 +144,106 @@ export function LoginPage() {
         <ErrorText message={error} />
         {info && <p class="rounded-lg bg-sup-soft px-3 py-2 text-sm text-sup">{info}</p>}
         <button type="submit" class="btn-primary h-[52px] w-full text-base" disabled={busy}>Se connecter</button>
-        <Separator />
-        <GoogleButton onError={setError} />
         {api.startDemo && (
-          <button type="button" class="btn-ghost h-[52px] w-full text-base" onClick={() => api.startDemo!()}>
-            <Sparkles size={18} /> Essayer avec des données de démo
-          </button>
+          <>
+            <Separator />
+            <button type="button" class="btn-ghost h-[52px] w-full text-base" onClick={() => api.startDemo!()}>
+              <Sparkles size={18} /> Essayer avec des données de démo
+            </button>
+          </>
         )}
         <p class="text-center text-[15px] text-muted">
           Pas encore de compte ? <a href="/inscription" class="font-semibold text-primary hover:underline">S’inscrire</a>
+        </p>
+      </form>
+    </AuthLayout>
+  );
+}
+
+const motDePasseValide = (p: string) => p.length >= 8 && /\d/.test(p);
+
+/**
+ * Réinitialisation du mot de passe. On y arrive par le lien reçu par e-mail
+ * (« Mot de passe oublié ? »), qui ouvre une session temporaire, ou depuis les
+ * paramètres pour changer son mot de passe.
+ */
+export function ResetPasswordPage() {
+  const { session } = useStore();
+  const { route } = useLocation();
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+
+  async function submit(e: Event) {
+    e.preventDefault();
+    setError(null);
+    if (!motDePasseValide(password)) return setError('Le mot de passe doit faire 8 caractères minimum, dont 1 chiffre.');
+    if (password !== confirm) return setError('Les deux mots de passe ne sont pas identiques.');
+    setBusy(true);
+    try {
+      await api.updatePassword(password);
+      setDone(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (done) {
+    return (
+      <AuthLayout>
+        <div class="flex flex-col gap-[22px]">
+          <span class="flex size-14 items-center justify-center rounded-full bg-sup-soft text-sup"><CircleCheck size={28} /></span>
+          <div>
+            <h2 class="text-[44px] leading-tight font-bold">Mot de passe modifié</h2>
+            <p class="mt-2.5 text-[17px] leading-relaxed text-muted">Ton nouveau mot de passe est enregistré. Utilise-le à ta prochaine connexion.</p>
+          </div>
+          <button type="button" class="btn-primary h-[52px] w-full text-base" onClick={() => route('/', true)}>Accéder à mon journal</button>
+        </div>
+      </AuthLayout>
+    );
+  }
+
+  // Sans session : le lien a déjà servi, a expiré, ou la page a été ouverte directement.
+  if (!session) {
+    return (
+      <AuthLayout>
+        <div class="flex flex-col gap-[22px]">
+          <div>
+            <h2 class="text-[44px] leading-tight font-bold">Lien expiré</h2>
+            <p class="mt-2.5 text-[17px] leading-relaxed text-muted">
+              Ce lien de réinitialisation n’est plus valable. Retourne à la connexion, indique ton e-mail puis clique sur « Mot de passe oublié ? » pour en recevoir un nouveau.
+            </p>
+          </div>
+          <a href="/connexion" class="btn-primary h-[52px] w-full text-base">Retour à la connexion</a>
+        </div>
+      </AuthLayout>
+    );
+  }
+
+  return (
+    <AuthLayout>
+      <form class="flex flex-col gap-[22px]" onSubmit={submit}>
+        <div class="pb-2">
+          <h2 class="text-[44px] leading-tight font-bold">Nouveau mot de passe</h2>
+          <p class="mt-2.5 text-[17px] leading-relaxed text-muted">Choisis un nouveau mot de passe pour le compte {session.email}.</p>
+        </div>
+        <div>
+          <BigField label="Nouveau mot de passe" icon={<Lock size={20} />}>
+            <PasswordInput value={password} onInput={setPassword} placeholder="8 caractères minimum" autocomplete="new-password" />
+          </BigField>
+          <p class="mt-2 text-[13px] text-muted">8 caractères minimum, dont 1 chiffre</p>
+        </div>
+        <BigField label="Confirmer le mot de passe" icon={<Lock size={20} />}>
+          <PasswordInput value={confirm} onInput={setConfirm} placeholder="Retape le mot de passe" autocomplete="new-password" />
+        </BigField>
+        <ErrorText message={error} />
+        <button type="submit" class="btn-primary h-[52px] w-full text-base" disabled={busy}>Enregistrer le mot de passe</button>
+        <p class="text-center text-[15px] text-muted">
+          <a href="/" class="font-semibold text-primary hover:underline">Annuler</a>
         </p>
       </form>
     </AuthLayout>
@@ -191,7 +263,7 @@ export function RegisterPage() {
   async function submit(e: Event) {
     e.preventDefault();
     setError(null);
-    if (password.length < 8 || !/\d/.test(password)) return setError('Le mot de passe doit faire 8 caractères minimum, dont 1 chiffre.');
+    if (!motDePasseValide(password)) return setError('Le mot de passe doit faire 8 caractères minimum, dont 1 chiffre.');
     if (!cgu) return setError('Accepte les conditions d’utilisation pour créer ton compte.');
     setBusy(true);
     try {
@@ -251,8 +323,6 @@ export function RegisterPage() {
         </label>
         <ErrorText message={error} />
         <button type="submit" class="btn-primary h-[52px] w-full text-base" disabled={busy}>Créer mon compte</button>
-        <Separator />
-        <GoogleButton onError={setError} />
         <p class="text-center text-[15px] text-muted">
           Déjà un compte ? <a href="/connexion" class="font-semibold text-primary hover:underline">Se connecter</a>
         </p>

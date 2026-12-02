@@ -169,12 +169,16 @@ export function createDemoApi(): Api {
       emit();
     },
 
-    async signInWithGoogle() {
-      throw new Error('La connexion Google nécessite Supabase (voir le README).');
-    },
-
     async resetPassword() {
       throw new Error('La réinitialisation par e-mail nécessite Supabase (voir le README).');
+    },
+
+    async updatePassword(password) {
+      const db = load();
+      const user = db.users.find((u) => u.id === me());
+      if (!user) throw new Error('Non connecté.');
+      user.hash = await hash(password);
+      save(db);
     },
 
     async signOut() {
