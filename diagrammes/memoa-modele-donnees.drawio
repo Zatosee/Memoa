@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net"><diagram id="modele-donnees" name="Modèle de données">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" value="&lt;b&gt;Utilisateur&lt;/b&gt;&lt;hr&gt;id · PK&lt;br&gt;prenom, nom&lt;br&gt;email&lt;br&gt;statut (alternant, stagiaire)&lt;br&gt;entreprise&lt;br&gt;tuteur_email&lt;br&gt;&lt;i&gt;créé par Supabase Auth&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;arcSize=4;fillColor=#dae8fc;strokeColor=#2F5BFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="310" y="40" width="220" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="synth" value="&lt;b&gt;Synthèse&lt;/b&gt;&lt;hr&gt;id · PK&lt;br&gt;user_id · FK&lt;br&gt;type_periode&lt;br&gt;date_debut, date_fin&lt;br&gt;contenu&lt;br&gt;genere_le" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="590" y="40" width="220" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="projet" value="&lt;b&gt;Projet&lt;/b&gt;&lt;hr&gt;id · PK&lt;br&gt;user_id · FK&lt;br&gt;nom&lt;br&gt;description&lt;br&gt;categorie&lt;br&gt;avancement&lt;br&gt;statut" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="280" width="220" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="activite" value="&lt;b&gt;Activité&lt;/b&gt;&lt;hr&gt;id · PK&lt;br&gt;user_id · FK&lt;br&gt;projet_id · FK (facultatif)&lt;br&gt;date&lt;br&gt;titre&lt;br&gt;description&lt;br&gt;heure_debut, heure_fin&lt;br&gt;categorie" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="310" y="280" width="220" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="partage" value="&lt;b&gt;Partage&lt;/b&gt;&lt;hr&gt;id · PK&lt;br&gt;synthese_id · FK&lt;br&gt;jeton&lt;br&gt;email_destinataire&lt;br&gt;envoye_le&lt;br&gt;expire_le" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="590" y="280" width="220" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="actout" value="&lt;b&gt;Activité_Outil&lt;/b&gt;&lt;hr&gt;activite_id · FK&lt;br&gt;outil_id · FK" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="310" y="540" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="outil" value="&lt;b&gt;Outil&lt;/b&gt;&lt;hr&gt;id · PK&lt;br&gt;nom (VS Code, Figma…)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="590" y="540" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="1 — 0..n" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="user" target="activite"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r2" value="1 — 0..n" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="user" target="synth"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r3" value="1 — 0..n" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="user" target="projet"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r4" value="0..1 — 0..n" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="projet" target="activite"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r5" value="1 — 0..n" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="synth" target="partage"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r6" value="1 — 0..n" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="activite" target="actout"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r7" value="1 — 0..n" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="outil" target="actout"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  </mxfile>

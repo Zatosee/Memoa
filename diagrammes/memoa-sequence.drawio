@@ -1,0 +1,38 @@
+<mxfile host="app.diagrams.net"><diagram id="sequence" name="Séquence synthèse">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="950" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lA" value="Alternant" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=40;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="140" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="lP" value="Application Preact" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=40;fontStyle=1;fillColor=#dae8fc;strokeColor=#2F5BFF;" vertex="1" parent="1">
+          <mxGeometry x="210" y="40" width="140" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="lS" value="Base Supabase" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=40;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="40" width="140" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="lE" value="Edge Function" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=40;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="40" width="140" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="lT" value="Tuteur" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=40;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="750" y="40" width="140" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="Clique « Générer »" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="100" y="110" as="sourcePoint" /><mxPoint x="280" y="110" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m2" value="Lit les activités (RLS)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="280" y="146" as="sourcePoint" /><mxPoint x="460" y="146" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m3" value="Activités, outils" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="460" y="182" as="sourcePoint" /><mxPoint x="280" y="182" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m4" value="Calcule les totaux" style="html=1;align=left;spacingLeft=6;endArrow=block;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="280" y="210" as="sourcePoint" /><mxPoint x="280" y="240" as="targetPoint" /><Array as="points"><mxPoint x="320" y="210" /><mxPoint x="320" y="240" /></Array></mxGeometry></mxCell>
+        <mxCell id="m5" value="Aperçu modifiable" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="280" y="284" as="sourcePoint" /><mxPoint x="100" y="284" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m6" value="Exporter en PDF" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="100" y="320" as="sourcePoint" /><mxPoint x="280" y="320" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m7" value="PDF téléchargé" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="280" y="356" as="sourcePoint" /><mxPoint x="100" y="356" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m8" value="Enregistre la synthèse" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="280" y="392" as="sourcePoint" /><mxPoint x="460" y="392" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m9" value="« Partager au tuteur »" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="100" y="428" as="sourcePoint" /><mxPoint x="280" y="428" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m10" value="Crée un lien de partage" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="280" y="464" as="sourcePoint" /><mxPoint x="640" y="464" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m11" value="Enregistre le jeton" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="640" y="500" as="sourcePoint" /><mxPoint x="460" y="500" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m12" value="E-mail avec le lien" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="640" y="536" as="sourcePoint" /><mxPoint x="820" y="536" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m13" value="Ouvre le lien" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="820" y="572" as="sourcePoint" /><mxPoint x="640" y="572" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m14" value="Synthèse en lecture seule" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="640" y="608" as="sourcePoint" /><mxPoint x="820" y="608" as="targetPoint" /></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

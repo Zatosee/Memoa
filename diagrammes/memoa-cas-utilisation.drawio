@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net"><diagram id="cas-utilisation" name="Cas d'utilisation">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="Système Memoa" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fillColor=none;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="140" y="40" width="520" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="alt" value="Alternant&lt;br&gt;ou stagiaire" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tut" value="Tuteur&lt;br&gt;sans compte" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="730" y="520" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" value="Créer un compte, se connecter" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="80" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc2" value="Saisir une activité" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="140" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" value="Modifier ou supprimer une activité" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="200" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc4" value="Consulter le journal" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="260" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc5" value="Consulter le calendrier" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="320" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc6" value="Gérer ses projets" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="380" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc7" value="Gérer son profil" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="440" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc8" value="&lt;b&gt;Générer une synthèse&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2F5BFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="170" y="500" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc9" value="Exporter en PDF" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="460" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc10" value="Partager par lien" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="520" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc11" value="Lire la synthèse partagée" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="575" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ea1" style="endArrow=none;html=1;" edge="1" parent="1" source="alt" target="uc1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ea2" style="endArrow=none;html=1;" edge="1" parent="1" source="alt" target="uc2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ea3" style="endArrow=none;html=1;" edge="1" parent="1" source="alt" target="uc3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ea4" style="endArrow=none;html=1;" edge="1" parent="1" source="alt" target="uc4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ea5" style="endArrow=none;html=1;" edge="1" parent="1" source="alt" target="uc5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ea6" style="endArrow=none;html=1;" edge="1" parent="1" source="alt" target="uc6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ea7" style="endArrow=none;html=1;" edge="1" parent="1" source="alt" target="uc7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ea8" style="endArrow=none;html=1;" edge="1" parent="1" source="alt" target="uc8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="et1" style="endArrow=none;html=1;" edge="1" parent="1" source="tut" target="uc11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ex1" value="«extend»" style="endArrow=open;dashed=1;html=1;endSize=8;fontSize=11;" edge="1" parent="1" source="uc9" target="uc8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ex2" value="«extend»" style="endArrow=open;dashed=1;html=1;endSize=8;fontSize=11;" edge="1" parent="1" source="uc10" target="uc8"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  </mxfile>
