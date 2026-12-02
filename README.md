@@ -82,7 +82,7 @@ Le schéma de la base est versionné dans `supabase/migrations/`.
 2. Appliquer le schéma, au choix :
    - **avec la CLI** : `npx supabase login`, `npx supabase link --project-ref <ref du projet>`, puis `npm run db:push` ;
    - **avec GitHub** : dans Supabase > Project Settings > Integrations > GitHub, relier ce dépôt (dossier `supabase`) : les migrations sont appliquées à chaque push ;
-   - **à la main** : coller le contenu de `supabase/migrations/20261202000000_schema_initial.sql` dans **SQL Editor**.
+   - **à la main** : coller le contenu de `supabase/migrations/20261202000000_schema_table_creation.sql` dans **SQL Editor**.
 3. Copier `.env.example` en `.env` et renseigner `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (Project Settings > API).
 4. Pour la connexion Google : Authentication > Providers > Google.
 5. Relancer `npm run dev`.

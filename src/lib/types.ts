@@ -1,4 +1,4 @@
-// Types du modèle de données (voir supabase/schema.sql)
+// Types du modèle de données (voir supabase/migrations)
 
 export type Statut = 'alternant' | 'stagiaire';
 

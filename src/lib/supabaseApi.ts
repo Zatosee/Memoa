@@ -84,7 +84,9 @@ export function createSupabaseApi(url: string, key: string, apiUrl = '/api'): Ap
 
     async signUp({ email, password, prenom, nom, statut }) {
       localStorage.setItem(REMEMBER_KEY, 'true');
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { prenom, nom, statut } } });
+      // Le lien de confirmation ramène sur le site d'où vient l'inscription (Vercel ou localhost)
+      const options = { data: { prenom, nom, statut }, emailRedirectTo: window.location.origin };
+      const { data, error } = await sb.auth.signUp({ email, password, options });
       if (error) throw new Error(error.message);
       if (!data.session) throw new Error('Compte créé : confirme ton adresse e-mail puis connecte-toi.');
     },
