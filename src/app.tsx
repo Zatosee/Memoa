@@ -2,7 +2,7 @@ import { LocationProvider, Route, Router, useLocation } from 'preact-iso';
 import { useEffect } from 'preact/hooks';
 import { StoreProvider, useStore } from './lib/store';
 import { AppLayout } from './components/Layout';
-import { LoginPage, RegisterPage } from './pages/Auth';
+import { LoginPage, RegisterPage, ResetPasswordPage } from './pages/Auth';
 import { DashboardPage } from './pages/Dashboard';
 import { JournalPage } from './pages/Journal';
 import { CalendarPage } from './pages/Calendar';
@@ -31,6 +31,14 @@ function Routes() {
   }
 
   if (!ready) return <div class="flex h-full items-center justify-center text-muted">Chargement…</div>;
+
+  // Réinitialisation du mot de passe : le lien reçu par e-mail ouvre une session,
+  // mais la page doit aussi s'afficher si ce lien a expiré (sans session).
+  if (path === '/reinitialisation') {
+    return (
+      <Router>{[<Route path="/reinitialisation" component={ResetPasswordPage} />]}</Router>
+    );
+  }
 
   if (!session) {
     if (!PUBLIC.includes(path)) return <Redirect to="/connexion" />;

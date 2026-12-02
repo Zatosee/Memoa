@@ -12,7 +12,7 @@ Projet personnel – Développement logiciel – Steve Saissac.
 | Style | Tailwind CSS (couleurs et typographie Inter de la maquette Figma) |
 | API | Routes REST en TypeScript (`api/`), exécutées en fonction serverless Vercel |
 | Base de données | Supabase (PostgreSQL) avec Row Level Security |
-| Comptes | Supabase Auth (e-mail / mot de passe, Google) |
+| Comptes | Supabase Auth (e-mail / mot de passe) |
 | Synthèses | Calculées dans l'application (`src/lib/synthesis.ts`) |
 | Export PDF | jsPDF, dans le navigateur (`src/lib/pdf.ts`) |
 | Hébergement | Vercel (`vercel.json`) |
@@ -40,7 +40,7 @@ API REST (api/)  ── valide les entrées, transmet le jeton ──► Supabas
 
 - L'interface ne parle jamais directement aux tables : elle appelle l'API.
 - L'API ne détient aucun privilège : elle utilise la clé publique et le jeton de l'utilisateur, donc la Row Level Security reste la garantie que chacun ne voit que ses données.
-- Seule l'authentification (session, Google, mot de passe oublié) passe directement par Supabase Auth.
+- Seule l'authentification (session, mot de passe oublié) passe directement par Supabase Auth.
 
 ## API
 
@@ -82,9 +82,9 @@ Le schéma de la base est versionné dans `supabase/migrations/`.
 2. Appliquer le schéma, au choix :
    - **avec la CLI** : `npx supabase login`, `npx supabase link --project-ref <ref du projet>`, puis `npm run db:push` ;
    - **avec GitHub** : dans Supabase > Project Settings > Integrations > GitHub, relier ce dépôt (dossier `supabase`) : les migrations sont appliquées à chaque push ;
-   - **à la main** : coller le contenu de `supabase/migrations/20261202000000_schema_table_creation.sql` dans **SQL Editor**.
+   - **à la main** : coller dans **SQL Editor** le contenu de chaque fichier de `supabase/migrations/`, dans l'ordre des noms.
 3. Copier `.env.example` en `.env` et renseigner `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (Project Settings > API).
-4. Pour la connexion Google : Authentication > Providers > Google.
+4. Dans Authentication > URL Configuration, mettre l'adresse du site en **Site URL** et ajouter `https://<site>/**` et `http://localhost:5173/**` aux **Redirect URLs** (liens de confirmation et de réinitialisation du mot de passe).
 5. Relancer `npm run dev`.
 
 ### Supabase en local (optionnel, nécessite Docker)
@@ -118,7 +118,8 @@ src/
     pdf.ts              export PDF
     store.tsx           état partagé de l'application
   components/           barre latérale, en-tête, fenêtres de saisie, composants
-  pages/                Connexion, Inscription, Tableau de bord, Journal,
+  pages/                Connexion, Inscription, Réinitialisation du mot de passe,
+                        Tableau de bord, Journal,
                         Calendrier, Projets, Synthèses, Paramètres, Partage
 api/
   index.ts              point d'entrée (fonction serverless Vercel)
@@ -138,7 +139,7 @@ supabase/
 
 | N° | Fonction | Où |
 | --- | --- | --- |
-| US01, US02 | Inscription, connexion, se souvenir de moi | `pages/Auth.tsx` |
+| US01, US02 | Inscription, connexion, se souvenir de moi, mot de passe oublié | `pages/Auth.tsx` |
 | US03, US04, US05, US06 | Saisie, horaires, outils, catégorie, modification, suppression | `components/ActivityModal.tsx` |
 | US07 | Filtre par catégorie et recherche | `pages/Journal.tsx` |
 | US08 | Vue de la semaine heure par heure | `pages/Calendar.tsx` |

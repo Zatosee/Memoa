@@ -25,8 +25,10 @@ export interface Api {
   onAuthChange(cb: (s: Session | null) => void): () => void;
   signUp(data: Inscription): Promise<void>;
   signIn(email: string, password: string, remember: boolean): Promise<void>;
-  signInWithGoogle(): Promise<void>;
+  /** Envoie par e-mail un lien vers la page /reinitialisation. */
   resetPassword(email: string): Promise<void>;
+  /** Change le mot de passe de l'utilisateur connecté (ou arrivé par le lien de réinitialisation). */
+  updatePassword(password: string): Promise<void>;
   signOut(): Promise<void>;
   startDemo?(): Promise<void>;
 

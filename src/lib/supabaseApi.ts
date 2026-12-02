@@ -3,7 +3,7 @@ import type { Api } from './api';
 import type { Activite, Profil, Projet, Synthese, SynthesePartagee } from './types';
 
 // Implémentation « en ligne » :
-//  - les comptes sont gérés par Supabase Auth (session, Google, mot de passe oublié) ;
+//  - les comptes sont gérés par Supabase Auth (session, mot de passe oublié) ;
 //  - les données passent par l'API REST de Memoa (dossier /api), qui valide les
 //    entrées puis interroge PostgreSQL au nom de l'utilisateur.
 // La Row Level Security (supabase/migrations) garantit que chaque utilisateur
@@ -95,13 +95,16 @@ export function createSupabaseApi(url: string, key: string, apiUrl = '/api'): Ap
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) throw new Error('E-mail ou mot de passe incorrect.');
     },
-    async signInWithGoogle() {
-      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
+    async resetPassword(email) {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reinitialisation` });
       if (error) throw new Error(error.message);
     },
-    async resetPassword(email) {
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/parametres` });
-      if (error) throw new Error(error.message);
+    async updatePassword(password) {
+      const { error } = await sb.auth.updateUser({ password });
+      if (!error) return;
+      if (error.code === 'same_password') throw new Error('Le nouveau mot de passe doit être différent de l’ancien.');
+      if (error.code === 'weak_password') throw new Error('Ce mot de passe est trop simple : choisis-en un plus long ou moins courant.');
+      throw new Error(error.message);
     },
     async signOut() {
       await sb.auth.signOut();
