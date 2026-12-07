@@ -6,6 +6,27 @@ Projet personnel – Développement logiciel – Steve Saissac.
 
 Site en ligne : https://memoa-rho.vercel.app
 
+## Où trouver quoi
+
+Le rendu du projet est découpé en plusieurs documents. Ce tableau indique où se trouve chaque élément attendu.
+
+| Élément | Où le trouver |
+| --- | --- |
+| Rapport de conception (besoins, personas, maquettes commentées, choix) | `Rapport_Developpement_Logiciel.docx` (document rendu à part) |
+| User stories et backlog (US01 à US14, priorités) | Rapport, section « User stories » ; [docs/tracabilite.md](docs/tracabilite.md) pour leur état |
+| Diagramme de cas d'utilisation | `diagrammes/memoa-cas-utilisation.drawio` |
+| Diagramme entité-association et schéma de la base | `diagrammes/memoa-modele-donnees.drawio` ; [section 7](#7-la-base-de-données-supabase) ; `supabase/migrations/` (SQL) |
+| Architecture : C4 niveaux 1 et 2, couches, déploiement | [docs/architecture.md](docs/architecture.md) ; `diagrammes/memoa-c4.drawio` |
+| Décisions d'architecture (ADR) | [docs/adr/](docs/adr/README.md) (10 décisions) |
+| Couche métier et API entre la couche métier et l'interface | [docs/couche-metier.md](docs/couche-metier.md) ; `src/lib/` |
+| API REST (routes, validation, erreurs) | [section 6](#6-lapi-rest) ; `api/` |
+| Maquettes et prototype | Figma (lien dans le rapport) ; PDF des maquettes rendu à part |
+| Interface (pages et écrans) | [section 4](#4-le-logiciel-interface) ; `src/pages/`, `src/components/` |
+| Tests : stratégie, liste, résultats | [docs/tests.md](docs/tests.md) ; `tests/` ; commande `npm test` |
+| Traces d'utilisation de l'IA (écriture des tests) | [docs/traces-ia.md](docs/traces-ia.md) |
+| Traçabilité besoins → conception → réalisation → résultats | [docs/tracabilite.md](docs/tracabilite.md) |
+| Installation, déploiement, dépannage | Sections [8](#8-installation-et-lancement) à [10](#10-déploiement-sur-vercel) et [15](#15-dépannage) |
+
 ## Sommaire
 
 1. [Présentation](#1-présentation)
@@ -649,6 +670,8 @@ Les variables préfixées par `VITE_` sont intégrées au code **au moment du bu
 | `npm run dev` | Lance l'interface et l'API en local |
 | `npm run build` | Vérifie les types puis construit le site dans `dist/` |
 | `npm run typecheck` | Vérifie les types de l'interface et de l'API |
+| `npm test` | Lance les tests automatisés (Vitest) |
+| `npm run test:watch` | Relance les tests à chaque modification |
 | `npm run preview` | Sert le site construit (sans l'API) |
 | `npm run db:push` | Applique les migrations au projet Supabase lié |
 | `npm run db:start` / `db:stop` | Démarre / arrête un Supabase local (Docker requis) |
@@ -731,7 +754,26 @@ Chaque push sur la branche `main` redéploie le site et l'API.
 
 ## 11. Vérifications réalisées
 
-Le projet ne contient pas de suite de tests automatisés. Les vérifications suivantes ont été faites à la main pendant le développement.
+### Tests automatisés
+
+```bash
+npm test
+```
+
+**20 tests, tous réussis**, écrits avec Vitest dans le dossier `tests/` :
+
+| Fichier | Tests | Ce qui est testé |
+| --- | --- | --- |
+| `tests/dates.test.ts` | 4 | Durées, affichage des durées, début de semaine, fin de mois |
+| `tests/synthese.test.ts` | 6 | Bornes d'une semaine, total d'heures, catégorie principale, jour manquant, texte de la synthèse |
+| `tests/validation.test.ts` | 5 | Refus d'un titre vide, d'une date, d'une heure ou d'une catégorie invalide ; outils en double |
+| `tests/api.test.ts` | 5 | `/health`, route inconnue (404), mauvaise méthode (405), sans connexion (401), heures inversées (400) |
+
+La liste des 20 tests et ce qui n'est pas couvert sont dans [docs/tests.md](docs/tests.md).
+
+### Vérifications manuelles
+
+Les points qui dépendent des services réels ont été vérifiés à la main.
 
 | Élément | Vérification | Résultat |
 | --- | --- | --- |
@@ -787,10 +829,19 @@ supabase/
   config.toml           configuration de la CLI Supabase
   migrations/           schéma de la base
   seed.sql              données d'exemple pour le Supabase local
-diagrammes/             cas d'utilisation, séquence, modèle de données (draw.io)
+tests/                  20 tests Vitest (dates, synthèses, validation, API)
+docs/
+  architecture.md       C4 niveaux 1 et 2, couches, déploiement
+  couche-metier.md      modèle métier, synthèses, contrat Api
+  tests.md              liste et résultats des 20 tests
+  traces-ia.md          traces d'utilisation de l'IA pour les tests
+  tracabilite.md        besoins → conception → réalisation → résultats
+  adr/                  décisions d'architecture
+diagrammes/             cas d'utilisation, séquence, modèle de données, C4 (draw.io)
 public/                 logo
 vercel.json             redirections du site et de l'API
 vite.config.ts          configuration de Vite et exécution de l'API en local
+vitest.config.ts        configuration des tests
 tsconfig.json           configuration TypeScript de l'interface
 tsconfig.api.json       configuration TypeScript de l'API
 ```
@@ -821,7 +872,7 @@ tsconfig.api.json       configuration TypeScript de l'API
 | Les e-mails de confirmation et de réinitialisation dépendent du service par défaut de Supabase, très limité | Brancher un SMTP (Resend, Brevo) |
 | L'enregistrement d'une activité avec ses outils se fait en plusieurs requêtes, sans transaction | Regrouper l'opération dans une fonction SQL |
 | Toutes les activités sont chargées à la connexion | Charger par période avec les filtres `du` / `au` déjà disponibles dans l'API |
-| Pas de tests automatisés | Tests unitaires sur la validation et le calcul des synthèses, tests de bout en bout sur l'API |
+| Les tests automatisés simulent Supabase : la RLS et le parcours complet en ligne ne sont vérifiés qu'à la main | Tests SQL (pgTAP) sur un Supabase local, tests de bout en bout (Playwright) |
 | En mode démo, un lien de partage ne s'ouvre que dans le navigateur qui l'a créé | Limite assumée du mode démo |
 | Connexion par e-mail et mot de passe uniquement | Ajouter un fournisseur externe (Google) dans Supabase Auth |
 
