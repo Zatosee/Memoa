@@ -75,7 +75,7 @@ L'application fonctionnait déjà (interface, API, base Supabase), mais elle n'a
 
 > Fais-moi un document qui liste les 20 tests avec ce qu'ils vérifient et le résultat attendu, et ajoute une partie « Tests » dans le README.
 
-**Réponse de l'IA :** elle a écrit [tests.md](tests.md) (tableau des 20 tests, vérifications faites à la main, ce qui n'est pas testé) et ajouté la partie « Tests » au README.
+**Réponse de l'IA :** elle a écrit [tests.md](../docs/tests.md) (tableau des 20 tests, vérifications faites à la main, ce qui n'est pas testé) et ajouté la partie « Tests » au README.
 
 ### Résultat final
 

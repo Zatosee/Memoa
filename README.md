@@ -12,7 +12,7 @@ Le rendu du projet est découpé en plusieurs documents. Ce tableau indique où 
 
 | Élément | Où le trouver |
 | --- | --- |
-| Rapport de conception (besoins, personas, maquettes commentées, choix) | `Rapport_Developpement_Logiciel.docx` (document rendu à part) |
+| Rapport de conception (besoins, personas, maquettes commentées, choix) | [rendu/Rapport_Developpement_Logiciel.docx](rendu/Rapport_Developpement_Logiciel.docx) |
 | User stories et backlog (US01 à US14, priorités) | Rapport, section « User stories » ; [docs/tracabilite.md](docs/tracabilite.md) pour leur état |
 | Diagramme de cas d'utilisation | `diagrammes/memoa-cas-utilisation.drawio` |
 | Diagramme entité-association et schéma de la base | `diagrammes/memoa-modele-donnees.drawio` ; [section 7](#7-la-base-de-données-supabase) ; `supabase/migrations/` (SQL) |
@@ -23,7 +23,7 @@ Le rendu du projet est découpé en plusieurs documents. Ce tableau indique où 
 | Maquettes et prototype | Figma (lien dans le rapport) ; PDF des maquettes rendu à part |
 | Interface (pages et écrans) | [section 4](#4-le-logiciel-interface) ; `src/pages/`, `src/components/` |
 | Tests : stratégie, liste, résultats | [docs/tests.md](docs/tests.md) ; `tests/` ; commande `npm test` |
-| Traces d'utilisation de l'IA (écriture des tests) | [docs/traces-ia.md](docs/traces-ia.md) |
+| Traces d'utilisation de l'IA (écriture des tests) | [rendu/traces-ia.md](rendu/traces-ia.md) |
 | Traçabilité besoins → conception → réalisation → résultats | [docs/tracabilite.md](docs/tracabilite.md) |
 | Installation, déploiement, dépannage | Sections [8](#8-installation-et-lancement) à [10](#10-déploiement-sur-vercel) et [15](#15-dépannage) |
 
@@ -834,9 +834,9 @@ docs/
   architecture.md       C4 niveaux 1 et 2, couches, déploiement
   couche-metier.md      modèle métier, synthèses, contrat Api
   tests.md              liste et résultats des 20 tests
-  traces-ia.md          traces d'utilisation de l'IA pour les tests
   tracabilite.md        besoins → conception → réalisation → résultats
   adr/                  décisions d'architecture
+rendu/                  rapport Word et traces d'utilisation de l'IA
 diagrammes/             cas d'utilisation, séquence, modèle de données, C4 (draw.io)
 public/                 logo
 vercel.json             redirections du site et de l'API
