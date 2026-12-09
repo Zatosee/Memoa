@@ -23,7 +23,7 @@ Le rendu du projet est découpé en plusieurs documents. Ce tableau indique où 
 | Maquettes et prototype | Figma (lien dans le rapport) ; PDF des maquettes rendu à part |
 | Interface (pages et écrans) | [section 4](#4-le-logiciel-interface) ; `src/pages/`, `src/components/` |
 | Tests : stratégie, liste, résultats | [docs/tests.md](docs/tests.md) ; `tests/` ; commande `npm test` |
-| Traces d'utilisation de l'IA (écriture des tests) | [rendu/traces-ia.md](rendu/traces-ia.md) |
+| Traces d'utilisation de l'IA (API REST et tests) | [rendu/traces-ia.md](rendu/traces-ia.md) |
 | Traçabilité besoins → conception → réalisation → résultats | [docs/tracabilite.md](docs/tracabilite.md) |
 | Installation, déploiement, dépannage | Sections [8](#8-installation-et-lancement) à [10](#10-déploiement-sur-vercel) et [15](#15-dépannage) |
 
