@@ -1,24 +1,21 @@
-# ADR 0009 — Hébergement sur Vercel, API en une seule fonction serverless
+# ADR 0009 — Hébergement sur Vercel
 
 **Statut :** acceptée
 
-## Contexte
+## Le problème
 
-Il faut héberger l'interface et l'API gratuitement, avec un déploiement simple, sans serveur à administrer.
+Il fallait héberger le site et l'API gratuitement, sans serveur à gérer.
 
-## Décision
+## La décision
 
-Héberger sur **Vercel** : l'interface en fichiers statiques et l'API en **une seule fonction serverless** (`api/index.ts`) qui fait son propre routage. `vercel.json` redirige `/api/*` vers cette fonction et le reste vers `index.html`. En local, une extension Vite exécute le même code.
+Le site et l'API sont sur **Vercel**. L'API est **une seule fonction serverless** (`api/index.ts`) qui fait son propre routage.
 
-## Alternatives envisagées
+## Pourquoi pas autre chose ?
 
-| Option | Pourquoi elle n'a pas été retenue |
-| --- | --- |
-| Une fonction par route | Démarrages à froid multipliés et code partagé dupliqué. |
-| Netlify ou Render | Équivalents ; Vercel détecte Vite directement et redéploie à chaque push GitHub. |
+- **Une fonction par route** : plus de démarrages lents et du code dupliqué.
+- **Netlify ou Render** : équivalents, mais Vercel détecte Vite tout seul.
 
 ## Conséquences
 
-- Déploiement automatique à chaque push sur `main`.
-- Même comportement en local et en production.
-- Dépendance à la plateforme pour l'exécution de l'API (le code reste du TypeScript standard, déplaçable).
+- Mise en ligne automatique à chaque push sur `main`.
+- Même comportement en local et en ligne.

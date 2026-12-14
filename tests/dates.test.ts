@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { durationMin, endOfMonth, formatDuration, startOfWeek } from '../src/lib/dates';
+import { durationMin, endOfMonth, formatDuration, startOfWeek } from '../src/metier/dates';
 
 // Tests des fonctions de dates utilisées dans le journal, le calendrier et les synthèses.
 

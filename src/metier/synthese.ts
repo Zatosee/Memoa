@@ -1,9 +1,9 @@
-import type { Activite, Categorie, Projet, TypePeriode } from './types';
-import { CATEGORIES } from './categories';
+import type { Activite, Categorie, Projet, TypePeriode } from './types.js';
+import { LIBELLES_CATEGORIE } from './categories.js';
 import {
   addDays, durationMin, endOfMonth, formatDuration, formatLong, formatRange, fromISO, isWeekend,
   startOfMonth, startOfWeek, today, toISO,
-} from './dates';
+} from './dates.js';
 
 // Génération de synthèse calculée dans l'application (aucun service extérieur) :
 // totaux, regroupements par catégorie, par outil et par projet, jours manquants.
@@ -118,7 +118,7 @@ export function redigerSynthese(type: TypePeriode, stats: Stats): string {
 
   let resume = `${MOTS_PERIODE[type]}, j’ai renseigné ${stats.activites.length} activité${stats.activites.length > 1 ? 's' : ''} pour un total de ${formatDuration(stats.totalMin)}.`;
   if (principale) {
-    resume += ` J’ai principalement travaillé en ${CATEGORIES[principale.categorie].label.toLowerCase()} (${formatDuration(principale.minutes)}, ${Math.round(principale.part * 100)} %)`;
+    resume += ` J’ai principalement travaillé en ${LIBELLES_CATEGORIE[principale.categorie].toLowerCase()} (${formatDuration(principale.minutes)}, ${Math.round(principale.part * 100)} %)`;
     resume += projetPrincipal ? `, surtout sur le projet « ${projetPrincipal.projet.nom} ».` : '.';
   }
   if (stats.parOutil.length) {
@@ -138,7 +138,7 @@ export function redigerSynthese(type: TypePeriode, stats: Stats): string {
 
   lignes.push('Répartition du temps');
   for (const c of stats.parCategorie) {
-    lignes.push(`• ${CATEGORIES[c.categorie].label} : ${formatDuration(c.minutes)} (${Math.round(c.part * 100)} %)`);
+    lignes.push(`• ${LIBELLES_CATEGORIE[c.categorie]} : ${formatDuration(c.minutes)} (${Math.round(c.part * 100)} %)`);
   }
 
   if (stats.joursManquants.length && type !== 'annee') {

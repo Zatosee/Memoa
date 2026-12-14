@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { Check, Trash2 } from 'lucide-preact';
 import { useStore } from '../lib/store';
-import type { Categorie, ProjetInput } from '../lib/types';
+import type { Categorie, ProjetInput } from '../metier/types';
 import { CATEGORIE_LIST, CATEGORIES } from '../lib/categories';
 import { ErrorText, Field, Modal } from './ui';
 

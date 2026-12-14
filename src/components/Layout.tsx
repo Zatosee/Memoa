@@ -4,7 +4,7 @@ import { useLocation } from 'preact-iso';
 import { Bell, BookOpen, CalendarDays, FileText, Folder, LayoutDashboard, Menu, Plus, Search, Settings, X } from 'lucide-preact';
 import { useStore } from '../lib/store';
 import { api } from '../lib/api';
-import { formatShort, startOfWeek, today } from '../lib/dates';
+import { formatShort, startOfWeek, today } from '../metier/dates';
 import { Avatar, Logo } from './ui';
 import { ActivityModal } from './ActivityModal';
 import { ProjectModal } from './ProjectModal';

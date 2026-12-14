@@ -4,7 +4,7 @@ import { useStore } from '../lib/store';
 import { CATEGORIE_LIST, CATEGORIES } from '../lib/categories';
 import {
   addDays, dayName, durationMin, formatDuration, formatShort, fromISO, isWeekend, monthLabel, pad, startOfWeek, toMinutes, today, weekDays,
-} from '../lib/dates';
+} from '../metier/dates';
 import { PageTitle } from '../components/ui';
 
 const H0 = 8; // première heure affichée

@@ -4,7 +4,8 @@ import { useLocation } from 'preact-iso';
 import { BookOpen, Check, CircleCheck, Eye, EyeOff, Lock, Mail, Share2, Sparkles, Award, Plus, User } from 'lucide-preact';
 import { api } from '../lib/api';
 import { useStore } from '../lib/store';
-import type { Statut } from '../lib/types';
+import type { Statut } from '../metier/types';
+import { MESSAGES, motDePasseValide } from '../metier/regles';
 import { ErrorText, Logo } from '../components/ui';
 
 function AuthLayout({ children }: { children: ComponentChildren }) {
@@ -160,8 +161,6 @@ export function LoginPage() {
   );
 }
 
-const motDePasseValide = (p: string) => p.length >= 8 && /\d/.test(p);
-
 /**
  * Réinitialisation du mot de passe. On y arrive par le lien reçu par e-mail
  * (« Mot de passe oublié ? »), qui ouvre une session temporaire, ou depuis les
@@ -179,7 +178,7 @@ export function ResetPasswordPage() {
   async function submit(e: Event) {
     e.preventDefault();
     setError(null);
-    if (!motDePasseValide(password)) return setError('Le mot de passe doit faire 8 caractères minimum, dont 1 chiffre.');
+    if (!motDePasseValide(password)) return setError(MESSAGES.motDePasse);
     if (password !== confirm) return setError('Les deux mots de passe ne sont pas identiques.');
     setBusy(true);
     try {
@@ -263,7 +262,7 @@ export function RegisterPage() {
   async function submit(e: Event) {
     e.preventDefault();
     setError(null);
-    if (!motDePasseValide(password)) return setError('Le mot de passe doit faire 8 caractères minimum, dont 1 chiffre.');
+    if (!motDePasseValide(password)) return setError(MESSAGES.motDePasse);
     if (!cgu) return setError('Accepte les conditions d’utilisation pour créer ton compte.');
     setBusy(true);
     try {

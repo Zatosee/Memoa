@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { Award, Bell, Check, Folder, KeyRound, LogOut, Trash2 } from 'lucide-preact';
 import { useStore } from '../lib/store';
 import { api } from '../lib/api';
-import type { Profil, Statut } from '../lib/types';
+import type { Profil, Statut } from '../metier/types';
 import { ErrorText, Field, PageTitle, Toggle } from '../components/ui';
 
 /** Paramètres : profil, alternance, rappels, suppression du compte (US14). */

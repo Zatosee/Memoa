@@ -1,13 +1,16 @@
 import { HttpError } from './http.js';
+import { CATEGORIE_LIST } from '../../src/metier/categories.js';
+import { LIMITES, nettoyerOutils } from '../../src/metier/regles.js';
 
 // Validation des données reçues : l'API refuse (400) ce que la base refuserait,
-// avec un message lisible par l'interface.
+// avec un message lisible par l'interface. Les règles elles-mêmes (limites,
+// catégories) viennent de la couche métier, src/metier.
 
 type Body = Record<string, unknown>;
 
 const invalide = (message: string) => new HttpError(400, 'donnees_invalides', message);
 
-export const CATEGORIES = ['developpement', 'reunion', 'support', 'documentation', 'formation'] as const;
+export const CATEGORIES = CATEGORIE_LIST;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HEURE = /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/;
@@ -17,7 +20,7 @@ export function texte(b: Body, champ: string, opt: { requis?: boolean; max?: num
   if (typeof v !== 'string') throw invalide(`« ${champ} » doit être un texte.`);
   const t = v.trim();
   if (opt.requis && !t) throw invalide(`« ${champ} » est obligatoire.`);
-  const max = opt.max ?? 200;
+  const max = opt.max ?? LIMITES.texte;
   if (t.length > max) throw invalide(`« ${champ} » dépasse ${max} caractères.`);
   return t;
 }
@@ -65,11 +68,11 @@ export function uuidOuNull(b: Body, champ: string): string | null {
   return v;
 }
 
-export function listeTextes(b: Body, champ: string, maxItems = 30): string[] {
+export function listeTextes(b: Body, champ: string, maxItems: number = LIMITES.outils): string[] {
   const v = b[champ] ?? [];
   if (!Array.isArray(v) || v.some((x) => typeof x !== 'string')) throw invalide(`« ${champ} » doit être une liste de textes.`);
-  const noms = [...new Set((v as string[]).map((x) => x.trim()).filter(Boolean))];
-  if (noms.length > maxItems || noms.some((n) => n.length > 60)) throw invalide(`« ${champ} » contient trop d'éléments ou un nom trop long.`);
+  const noms = nettoyerOutils(v as string[]);
+  if (noms.length > maxItems || noms.some((n) => n.length > LIMITES.nomOutil)) throw invalide(`« ${champ} » contient trop d'éléments ou un nom trop long.`);
   return noms;
 }
 

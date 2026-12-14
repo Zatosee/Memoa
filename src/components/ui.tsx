@@ -1,7 +1,7 @@
 import type { ComponentChildren, JSX } from 'preact';
 import { useEffect } from 'preact/hooks';
 import { X } from 'lucide-preact';
-import type { Categorie } from '../lib/types';
+import type { Categorie } from '../metier/types';
 import { CATEGORIES } from '../lib/categories';
 
 export function Logo({ light = false, size = 28 }: { light?: boolean; size?: number }) {

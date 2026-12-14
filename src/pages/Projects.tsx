@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import { Clock, Folder, Pencil, Plus, Search } from 'lucide-preact';
 import { useStore } from '../lib/store';
-import { durationMin, formatDuration } from '../lib/dates';
+import { durationMin, formatDuration } from '../metier/dates';
 import { Badge, Empty, IconTile, PageTitle, ProgressBar, Tabs } from '../components/ui';
 
 type Filtre = 'tous' | 'en_cours' | 'termine';

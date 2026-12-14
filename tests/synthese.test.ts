@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { bornesPeriode, calculerStats, redigerSynthese } from '../src/lib/synthesis';
-import type { Activite } from '../src/lib/types';
+import { bornesPeriode, calculerStats, redigerSynthese } from '../src/metier/synthese';
+import type { Activite } from '../src/metier/types';
 
 // Tests de la génération des synthèses avec une semaine d'exemple :
 // lundi 20 au vendredi 24 octobre 2025, le mercredi n'est pas renseigné.

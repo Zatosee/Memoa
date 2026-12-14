@@ -1,23 +1,21 @@
-# ADR 0010 — Tests automatisés avec Vitest et un client Supabase simulé
+# ADR 0010 — Des tests automatisés avec Vitest
 
 **Statut :** acceptée
 
-## Contexte
+## Le problème
 
-Les vérifications étaient faites à la main. Les règles métier (synthèses, dates, validation) et le comportement de l'API doivent pouvoir être revérifiés à chaque modification.
+Les vérifications étaient faites à la main. Il fallait pouvoir revérifier les règles et l'API à chaque modification.
 
-## Décision
+## La décision
 
-Utiliser **Vitest** (même moteur que Vite, TypeScript sans configuration). Les tests de l'API remplacent le client Supabase par un **faux client** qui enregistre les requêtes, ce qui permet de tester le routage, l'authentification et la validation sans réseau. Commande : `npm test`.
+Les tests sont écrits avec **Vitest**. Pour l'API, Supabase est remplacé par un **faux client**, ce qui permet de tester sans réseau. Commande : `npm test`.
 
-## Alternatives envisagées
+## Pourquoi pas autre chose ?
 
-| Option | Pourquoi elle n'a pas été retenue |
-| --- | --- |
-| Jest | Demande une configuration supplémentaire pour TypeScript et les modules ES. |
-| Tests contre un vrai Supabase | Plus réalistes, mais lents, dépendants du réseau et d'un compte ; gardés pour la vérification manuelle. |
+- **Jest** : demande plus de configuration pour TypeScript.
+- **Tester contre la vraie base** : lent et dépendant du réseau ; gardé pour les vérifications à la main.
 
 ## Conséquences
 
-- 20 tests exécutés en environ une seconde.
-- Les tests de l'API ne prouvent pas le comportement réel de PostgreSQL et de la RLS : ceux-ci restent vérifiés manuellement (voir `docs/tests.md`).
+- 25 tests en environ une seconde.
+- La sécurité de la vraie base (RLS) reste vérifiée à la main.

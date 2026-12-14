@@ -1,14 +1,15 @@
-import type { ProjetInput } from '../../../src/lib/types.js';
+import type { ProjetInput } from '../../../src/metier/types.js';
 import { HttpError, json, noContent, readBody, type Router } from '../http.js';
 import { authed, unwrap } from '../supabase.js';
+import { LIMITES, STATUTS_PROJET } from '../../../src/metier/regles.js';
 import { CATEGORIES, choix, entier, idParam, texte } from '../validation.js';
 
 const parse = (b: Record<string, unknown>): ProjetInput => ({
   nom: texte(b, 'nom', { requis: true }),
-  description: texte(b, 'description', { max: 5000 }),
+  description: texte(b, 'description', { max: LIMITES.description }),
   categorie: choix(b, 'categorie', CATEGORIES),
   avancement: entier(b, 'avancement', 0, 100),
-  statut: choix(b, 'statut', ['en_cours', 'termine'] as const),
+  statut: choix(b, 'statut', STATUTS_PROJET),
 });
 
 export function projetsRoutes(r: Router) {

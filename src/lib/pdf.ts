@@ -1,7 +1,7 @@
 import { jsPDF } from 'jspdf';
-import type { Stats } from './synthesis';
+import type { Stats } from '../metier/synthese';
 import { CATEGORIES } from './categories';
-import { formatDuration } from './dates';
+import { formatDuration } from '../metier/dates';
 
 interface PdfData {
   titre: string;

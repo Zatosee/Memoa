@@ -1,164 +1,62 @@
-# La couche métier de Memoa
+# La couche métier
 
-La couche métier regroupe les **règles propres à Memoa**, indépendamment de l'affichage et du stockage : ce qu'est une activité valide, comment on calcule une durée, comment on découpe une période, comment on rédige une synthèse.
+La couche métier, ce sont **les règles propres à Memoa**, séparées de l'affichage et de la base de données. Par exemple : calculer la durée d'une activité, vérifier qu'elle finit après avoir commencé, ou générer une synthèse.
 
-Elle se trouve dans `src/lib/` (côté navigateur) et, pour les règles de validation, dans `api/_lib/validation.ts` (côté serveur). Elle est entièrement couverte par des tests automatisés (voir [tests.md](tests.md)).
+Elle est rangée dans un seul dossier : **`src/metier/`**. Ce sont de simples fonctions, sans écran ni accès au réseau, ce qui permet de les tester facilement.
 
----
-
-## 1. Le modèle métier
-
-Les objets manipulés sont définis une seule fois, dans `src/lib/types.ts`. L'interface **et** l'API importent ces mêmes types, ce qui garantit qu'elles parlent la même langue.
-
-| Objet | Champs principaux | Règles |
-| --- | --- | --- |
-| `Profil` | prénom, nom, statut, formation, entreprise, poste, tuteur, rythme, rappels | `statut` vaut `alternant` ou `stagiaire` ; `id` et `email` ne sont jamais modifiables |
-| `Activite` | date, titre, description, heure de début et de fin, catégorie, projet, outils | Titre obligatoire ; la fin est après le début ; 5 catégories possibles ; projet facultatif ; 30 outils maximum |
-| `Projet` | nom, description, catégorie, avancement, statut | Avancement entier de 0 à 100 ; statut `en_cours` ou `termine` |
-| `Synthese` | type de période, date de début et de fin, contenu, date de génération | Type : `jour`, `semaine`, `mois`, `annee` ; la fin ne précède pas le début |
-| `SynthesePartagee` | auteur, entreprise, période, contenu | Ce que voit le tuteur : **rien d'autre** (pas d'e-mail, pas d'activités détaillées) |
-
-Les cinq catégories (`src/lib/categories.ts`) portent chacune un libellé et une couleur, réutilisés dans le journal, le calendrier, les synthèses et le PDF : Développement, Réunion, Support, Documentation, Formation.
-
----
-
-## 2. Les modules métier
-
-| Module | Rôle | Fonctions principales |
-| --- | --- | --- |
-| `src/lib/synthesis.ts` | Cœur de Memoa : calcul et rédaction des synthèses | `bornesPeriode`, `decalerPeriode`, `joursOuvres`, `calculerStats`, `redigerSynthese` |
-| `src/lib/dates.ts` | Calendrier et durées, sans décalage de fuseau | `startOfWeek`, `endOfMonth`, `durationMin`, `formatDuration`, `formatRange` |
-| `src/lib/pdf.ts` | Mise en page du PDF de synthèse | `exporterPdf` (jsPDF, format A4) |
-| `src/lib/categories.ts` | Référentiel des catégories et outils suggérés | `CATEGORIES`, `CATEGORIE_LIST`, `OUTILS_SUGGERES` |
-| `src/lib/store.tsx` | État partagé et orchestration des cas d'utilisation | `StoreProvider`, `useStore` |
-| `api/_lib/validation.ts` | Règles de validation appliquées côté serveur | `texte`, `date`, `heure`, `choix`, `entier`, `listeTextes`, `email` |
-
-### 2.1 Génération d'une synthèse (`synthesis.ts`)
-
-C'est la fonction phare (US09, US10, US11). Elle se fait en trois étapes, sans service extérieur ni IA ([ADR 0005](adr/0005-synthese-calculee-localement.md)).
+## Qui l'utilise
 
 ```mermaid
 flowchart LR
-    A["Type de période<br/>+ date de référence"] --> B["bornesPeriode()<br/>début, fin"]
-    B --> C["calculerStats()<br/>totaux, catégories,<br/>outils, projets,<br/>jours manquants"]
-    D["Activités<br/>+ projets"] --> C
-    C --> E["redigerSynthese()<br/>texte en 4 parties"]
-    E --> F["Relecture et correction<br/>par l'utilisateur"]
-    F --> G["Enregistrement · PDF · Partage"]
+    I["Interface<br/>(formulaires, pages)"] --> M["src/metier"]
+    A["API REST<br/>(validation côté serveur)"] --> M
+    T["Tests<br/>(Vitest)"] --> M
 ```
 
-**Étape 1 — bornes de la période** (`bornesPeriode`)
+Les règles sont écrites **une seule fois** : le formulaire et l'API utilisent la même fonction, donc ils ne peuvent pas se contredire.
 
-| Type | Début | Fin |
-| --- | --- | --- |
-| Jour | le jour choisi | le même jour |
-| Semaine | lundi | **vendredi** (les week-ends ne sont pas travaillés) |
-| Mois | le 1er | le dernier jour, années bissextiles comprises |
-| Année | 1er janvier | 31 décembre |
+## Les fichiers
 
-**Étape 2 — statistiques** (`calculerStats`)
-
-- ne garde que les activités de la période, triées par date puis heure ;
-- durée totale, durée et part de chaque catégorie (triées de la plus grande à la plus petite) ;
-- durée par outil et par projet ;
-- jours ouvrés renseignés / attendus / manquants. Les week-ends et les **jours futurs** ne comptent pas : on ne reproche pas à l'utilisateur un vendredi qui n'est pas encore arrivé.
-
-**Étape 3 — rédaction** (`redigerSynthese`)
-
-1. **Résumé** : nombre d'activités, durée totale, catégorie principale avec sa part, projet principal, trois outils les plus utilisés.
-2. **Réalisations principales** : les cinq activités les plus longues, avec leur durée et leur description.
-3. **Répartition du temps** : une ligne par catégorie.
-4. **Points à aborder avec le tuteur** : les journées non renseignées (pas pour une synthèse annuelle, où la liste serait illisible).
-
-Le texte est rédigé à la première personne, pour être collé tel quel dans un rapport ou un e-mail, et reste modifiable avant l'enregistrement.
-
-### 2.2 Gestion des dates (`dates.ts`)
-
-Les dates sont des chaînes `AAAA-MM-JJ` et les heures des chaînes `HH:MM` ([ADR 0007](adr/0007-dates-en-chaines.md)). Les durées se calculent en minutes (`durationMin`) et ne sont jamais négatives. L'affichage est en français : « Lundi 20 octobre 2025 », « du 20 au 24 octobre 2025 », « 2 h 30 ».
-
-### 2.3 Règles de validation (`validation.ts`)
-
-Les règles métier sont vérifiées **côté serveur**, avant d'atteindre la base, avec un message lisible par l'utilisateur :
-
-| Règle | Message renvoyé (400) |
+| Fichier | Contenu |
 | --- | --- |
-| L'heure de fin est après l'heure de début | « L'heure de fin doit être après l'heure de début. » |
-| La catégorie fait partie des cinq | « « categorie » doit valoir : developpement, reunion, … » |
-| Le titre est obligatoire | « « titre » est obligatoire. » |
-| La fin d'une synthèse ne précède pas son début | « La date de fin doit être après la date de début. » |
-| L'avancement d'un projet est entre 0 et 100 | « « avancement » doit être un entier entre 0 et 100. » |
+| `types.ts` | Les objets de Memoa : Profil, Activité, Projet, Synthèse |
+| `categories.ts` | Les 5 catégories (Développement, Réunion, Support, Documentation, Formation) et les outils suggérés |
+| `dates.ts` | Les calculs de dates et de durées (début de semaine, fin du mois, « 2 h 30 »…) |
+| `regles.ts` | Les règles de validation et les messages d'erreur |
+| `synthese.ts` | La génération des synthèses |
+| `index.ts` | Le point d'entrée qui regroupe tout |
 
-La base de données répète les règles essentielles sous forme de contraintes SQL (par exemple `heure_fin > heure_debut`) : une règle oubliée dans l'API serait quand même bloquée.
+## Les règles (`regles.ts`)
 
----
+| Règle | Fonction |
+| --- | --- |
+| Une activité finit après avoir commencé | `heuresValides` |
+| Une période ne finit pas avant de commencer | `periodeValide` |
+| L'avancement d'un projet est un entier de 0 à 100 | `avancementValide` |
+| Le mot de passe fait 8 caractères minimum, dont 1 chiffre | `motDePasseValide` |
+| La liste d'outils est nettoyée (espaces, vides, doublons) | `nettoyerOutils` |
+| Taille maximale des textes (titre 200, description 5 000…) | `LIMITES` |
 
-## 3. L'API entre la couche métier et l'interface
+La base de données répète les règles les plus importantes (par exemple « fin après début ») : si une règle était oubliée, la base la bloquerait quand même.
 
-L'interface n'appelle jamais directement Supabase ni `fetch`. Elle passe par un **contrat unique**, l'interface TypeScript `Api` (`src/lib/api.ts`) ([ADR 0004](adr/0004-contrat-api-deux-implementations.md)).
+## Comment la synthèse est calculée (`synthese.ts`)
 
-```mermaid
-classDiagram
-    class Api {
-        <<interface>>
-        +mode : 'supabase' | 'demo'
-        +getSession() Session
-        +signUp(Inscription)
-        +signIn(email, motDePasse, seSouvenir)
-        +resetPassword(email)
-        +updatePassword(motDePasse)
-        +signOut()
-        +getProfil() Profil
-        +updateProfil(Partial~Profil~) Profil
-        +deleteAccount()
-        +listActivites() Activite[]
-        +createActivite(ActiviteInput) Activite
-        +updateActivite(id, ActiviteInput) Activite
-        +deleteActivite(id)
-        +listProjets() Projet[]
-        +createProjet(ProjetInput) Projet
-        +updateProjet(id, ProjetInput) Projet
-        +deleteProjet(id)
-        +listSyntheses() Synthese[]
-        +saveSynthese(SyntheseInput, id?) Synthese
-        +createPartage(syntheseId, email) string
-        +getPartage(jeton) SynthesePartagee
-    }
-    class supabaseApi {
-        Supabase Auth + fetch /api/*
-    }
-    class demoApi {
-        localStorage
-    }
-    Api <|.. supabaseApi
-    Api <|.. demoApi
-```
+C'est la fonction principale de Memoa. Elle se fait en 3 étapes, sans IA ni service extérieur :
 
-| Méthode du contrat | Cas d'utilisation | En ligne (`supabaseApi`) | Démo (`demoApi`) |
-| --- | --- | --- | --- |
-| `signUp`, `signIn`, `signOut` | Créer un compte, se connecter (US01, US02) | Supabase Auth | `localStorage`, mot de passe haché SHA-256 |
-| `listActivites`, `createActivite`, `updateActivite`, `deleteActivite` | Saisir, modifier, supprimer une activité (US03 à US06) | `GET/POST/PUT/DELETE /api/activites` | `localStorage` |
-| `listProjets`, `createProjet`… | Gérer ses projets (US12) | `/api/projets` | `localStorage` |
-| `saveSynthese`, `listSyntheses` | Enregistrer une synthèse (US09 à US11) | `/api/syntheses` | `localStorage` |
-| `createPartage`, `getPartage` | Partager par lien, lire sans compte (US13) | `/api/syntheses/:id/partages`, `/api/partages/:jeton` | `localStorage` (même navigateur) |
-| `getProfil`, `updateProfil`, `deleteAccount` | Gérer son profil, supprimer son compte (US14) | `/api/profil` | `localStorage` |
+1. **Trouver la période** (`bornesPeriode`) : une semaine va du lundi au vendredi, un mois du 1er au dernier jour, etc.
+2. **Calculer les chiffres** (`calculerStats`) : le total d'heures, le temps par catégorie, par outil et par projet, et les jours non renseignés (sans compter les week-ends ni les jours à venir).
+3. **Rédiger le texte** (`redigerSynthese`), en 4 parties :
+   - un **résumé** ;
+   - les **réalisations principales** (les 5 activités les plus longues) ;
+   - la **répartition du temps** par catégorie ;
+   - les **points à aborder avec le tuteur** (les jours non renseignés).
 
-**Règles que toute implémentation doit respecter** :
+L'utilisateur peut ensuite relire et modifier le texte avant de l'enregistrer.
 
-- un utilisateur ne voit et ne modifie que ses propres données ;
-- supprimer un projet **conserve** ses activités, qui sont détachées ;
-- régénérer une synthèse met à jour la même synthèse, sans doublon ;
-- un lien de partage expire au bout de 30 jours et ne donne que le strict nécessaire ;
-- supprimer le compte efface toutes les données liées, y compris les liens de partage.
+## Ce qui n'est pas dans la couche métier
 
-Les erreurs remontent toujours sous la même forme : une exception avec un message en français, que l'interface affiche telle quelle.
-
----
-
-## 4. État partagé (`store.tsx`)
-
-`store.tsx` est le chef d'orchestre des cas d'utilisation côté interface. Il fournit à toutes les pages, via un contexte Preact :
-
-- la session et le profil ;
-- les listes d'activités, de projets et de synthèses ;
-- les actions (créer, modifier, supprimer) qui appellent le contrat `Api` puis mettent la liste à jour **en mémoire**, sans tout recharger ;
-- l'ouverture des fenêtres « Nouvelle activité » et « Nouveau projet », accessibles depuis n'importe quel écran.
+| Dossier | Pourquoi ce n'est pas du métier |
+| --- | --- |
+| `src/lib/` | Accès aux données, état de l'interface, export PDF, couleurs : c'est de la technique, pas des règles |
+| `api/` | Recevoir une requête, vérifier le jeton, répondre en JSON : c'est le rôle de l'API |
+| `src/pages/`, `src/components/` | L'affichage |

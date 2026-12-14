@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
 import { FileText } from 'lucide-preact';
 import { api } from '../lib/api';
-import type { SynthesePartagee } from '../lib/types';
-import { formatDateTime } from '../lib/dates';
-import { libellePeriode } from '../lib/synthesis';
+import type { SynthesePartagee } from '../metier/types';
+import { formatDateTime } from '../metier/dates';
+import { libellePeriode } from '../metier/synthese';
 import { Logo } from '../components/ui';
 
 const TITRES = new Set(['Résumé', 'Réalisations principales', 'Répartition du temps', 'Points à aborder avec le tuteur']);

@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Check, Clock, Plus, Trash2 } from 'lucide-preact';
 import { useStore } from '../lib/store';
-import type { ActiviteInput, Categorie } from '../lib/types';
+import type { ActiviteInput, Categorie } from '../metier/types';
 import { CATEGORIE_LIST, CATEGORIES, OUTILS_SUGGERES } from '../lib/categories';
-import { durationMin, formatDuration, formatLong, today } from '../lib/dates';
+import { durationMin, formatDuration, formatLong, today } from '../metier/dates';
+import { MESSAGES, heuresValides } from '../metier/regles';
 import { ErrorText, Field, Modal } from './ui';
 
 /** Fenêtre « Nouvelle activité » (US03, US04, US05, US06). */
@@ -51,7 +52,7 @@ export function ActivityModal() {
     e.preventDefault();
     setError(null);
     if (!f.titre.trim()) return setError('Le titre est obligatoire.');
-    if (duree <= 0) return setError('L’heure de fin doit être après l’heure de début.');
+    if (!heuresValides(f.heure_debut, f.heure_fin)) return setError(MESSAGES.heures);
     setBusy(true);
     try {
       await saveActivite({ ...f, titre: f.titre.trim(), description: f.description.trim() }, edit?.id);

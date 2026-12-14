@@ -9,7 +9,7 @@ import type {
   Synthese,
   SyntheseInput,
   SynthesePartagee,
-} from './types';
+} from '../metier/types';
 import { createDemoApi } from './demoApi';
 import { createSupabaseApi } from './supabaseApi';
 

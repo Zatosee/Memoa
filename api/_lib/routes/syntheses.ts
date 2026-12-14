@@ -1,16 +1,17 @@
-import type { SyntheseInput } from '../../../src/lib/types.js';
+import type { SyntheseInput } from '../../../src/metier/types.js';
 import { HttpError, json, noContent, readBody, type Router } from '../http.js';
 import { anonClient, authed, unwrap } from '../supabase.js';
+import { LIMITES, MESSAGES, TYPES_PERIODE, periodeValide } from '../../../src/metier/regles.js';
 import { choix, date, email, idParam, invalide, texte } from '../validation.js';
 
 function parse(b: Record<string, unknown>): SyntheseInput {
   const s: SyntheseInput = {
-    type_periode: choix(b, 'type_periode', ['jour', 'semaine', 'mois', 'annee'] as const),
+    type_periode: choix(b, 'type_periode', TYPES_PERIODE),
     date_debut: date(b, 'date_debut'),
     date_fin: date(b, 'date_fin'),
-    contenu: texte(b, 'contenu', { max: 100_000 }),
+    contenu: texte(b, 'contenu', { max: LIMITES.contenuSynthese }),
   };
-  if (s.date_fin < s.date_debut) throw invalide('La date de fin doit être après la date de début.');
+  if (!periodeValide(s.date_debut, s.date_fin)) throw invalide(MESSAGES.periode);
   return s;
 }
 

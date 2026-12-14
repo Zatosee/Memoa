@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Api } from './api';
-import type { Activite, Profil, Projet, Synthese, SynthesePartagee } from './types';
+import type { Activite, Profil, Projet, Synthese, SynthesePartagee } from '../metier/types';
 
 // Implémentation « en ligne » :
 //  - les comptes sont gérés par Supabase Auth (session, mot de passe oublié) ;
@@ -33,6 +33,31 @@ export class ApiError extends Error {
     message: string,
   ) {
     super(message);
+  }
+}
+
+/** Traduit une erreur Supabase Auth en message lisible, sans masquer la cause réelle. */
+function messageAuth(error: { code?: string; message: string }): string {
+  switch (error.code) {
+    case 'invalid_credentials':
+      return 'E-mail ou mot de passe incorrect.';
+    case 'email_not_confirmed':
+      return 'Ton adresse e-mail n’est pas encore confirmée : clique sur le lien reçu par e-mail.';
+    case 'user_already_exists':
+    case 'email_exists':
+      return 'Un compte existe déjà avec cet e-mail.';
+    case 'over_email_send_rate_limit':
+      return 'Trop d’e-mails envoyés pour le moment. Réessaie dans une heure.';
+    case 'over_request_rate_limit':
+      return 'Trop de tentatives. Patiente quelques minutes avant de réessayer.';
+    case 'same_password':
+      return 'Le nouveau mot de passe doit être différent de l’ancien.';
+    case 'weak_password':
+      return 'Ce mot de passe est trop simple : choisis-en un plus long ou moins courant.';
+    case 'signup_disabled':
+      return 'Les inscriptions sont fermées pour le moment.';
+    default:
+      return error.message;
   }
 }
 
@@ -87,24 +112,21 @@ export function createSupabaseApi(url: string, key: string, apiUrl = '/api'): Ap
       // Le lien de confirmation ramène sur le site d'où vient l'inscription (Vercel ou localhost)
       const options = { data: { prenom, nom, statut }, emailRedirectTo: window.location.origin };
       const { data, error } = await sb.auth.signUp({ email, password, options });
-      if (error) throw new Error(error.message);
+      if (error) throw new Error(messageAuth(error));
       if (!data.session) throw new Error('Compte créé : confirme ton adresse e-mail puis connecte-toi.');
     },
     async signIn(email, password, remember) {
       localStorage.setItem(REMEMBER_KEY, String(remember));
       const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) throw new Error('E-mail ou mot de passe incorrect.');
+      if (error) throw new Error(messageAuth(error));
     },
     async resetPassword(email) {
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reinitialisation` });
-      if (error) throw new Error(error.message);
+      if (error) throw new Error(messageAuth(error));
     },
     async updatePassword(password) {
       const { error } = await sb.auth.updateUser({ password });
-      if (!error) return;
-      if (error.code === 'same_password') throw new Error('Le nouveau mot de passe doit être différent de l’ancien.');
-      if (error.code === 'weak_password') throw new Error('Ce mot de passe est trop simple : choisis-en un plus long ou moins courant.');
-      throw new Error(error.message);
+      if (error) throw new Error(messageAuth(error));
     },
     async signOut() {
       await sb.auth.signOut();

@@ -2,10 +2,10 @@ import { useMemo, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { BookOpen, Plus, Search } from 'lucide-preact';
 import { useStore } from '../lib/store';
-import type { Categorie } from '../lib/types';
+import type { Categorie } from '../metier/types';
 import { CATEGORIE_LIST, CATEGORIES } from '../lib/categories';
-import { durationMin, formatDuration, formatLong, startOfWeek, today } from '../lib/dates';
-import { joursOuvres } from '../lib/synthesis';
+import { durationMin, formatDuration, formatLong, startOfWeek, today } from '../metier/dates';
+import { joursOuvres } from '../metier/synthese';
 import { ActivityRow } from '../components/ActivityRow';
 import { Empty, PageTitle } from '../components/ui';
 

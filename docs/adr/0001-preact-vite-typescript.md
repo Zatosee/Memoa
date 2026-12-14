@@ -2,25 +2,21 @@
 
 **Statut :** acceptée
 
-## Contexte
+## Le problème
 
-Memoa est une application monopage avec une dizaine d'écrans. Elle doit se charger vite, y compris sur une connexion moyenne, et rester simple à maintenir par une seule personne. L'auteur connaît déjà le modèle de composants de React.
+Memoa a une dizaine d'écrans. Il fallait un site rapide à charger et simple à maintenir seul, avec un outil que je connais déjà (le modèle de React).
 
-## Décision
+## La décision
 
-Interface écrite en **Preact** (même API que React, environ 4 Ko), construite avec **Vite**, en **TypeScript** strict. Routage avec `preact-iso`, styles avec **Tailwind CSS 4**, icônes `lucide-preact`.
+L'interface est écrite en **Preact** (comme React, mais environ 4 Ko), construite avec **Vite**, en **TypeScript**. Le style est fait avec **Tailwind CSS**.
 
-## Alternatives envisagées
+## Pourquoi pas autre chose ?
 
-| Option | Pourquoi elle n'a pas été retenue |
-| --- | --- |
-| React | Écosystème plus large, mais bibliothèque bien plus lourde pour un besoin identique. |
-| Next.js | Rendu serveur inutile pour une application derrière une connexion, et hébergement plus contraint. |
-| Vue ou Svelte | Bons choix, mais nouvelle syntaxe à apprendre dans le temps du projet. |
-| JavaScript sans types | Moins de garanties : les types partagés entre l'interface et l'API (`src/lib/types.ts`) évitent toute une classe d'erreurs. |
+- **React** : même façon de coder, mais beaucoup plus lourd.
+- **Next.js** : trop complet pour une application derrière une connexion.
+- **JavaScript sans types** : moins sûr ; les types (`src/metier/types.ts`) sont partagés avec l'API.
 
 ## Conséquences
 
-- Pages légères et rechargement instantané en développement.
-- Les types du modèle sont écrits une seule fois et partagés avec l'API.
-- Certaines bibliothèques React ne sont compatibles qu'à travers `preact/compat` (déjà configuré dans `tsconfig.json`).
+- Le site est léger et se recharge instantanément pendant le développement.
+- Certaines bibliothèques React passent par `preact/compat`.

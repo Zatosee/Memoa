@@ -1,7 +1,7 @@
 import { BookOpen, Pencil } from 'lucide-preact';
-import type { Activite } from '../lib/types';
+import type { Activite } from '../metier/types';
 import { useStore } from '../lib/store';
-import { dayShort, durationMin, formatDuration } from '../lib/dates';
+import { dayShort, durationMin, formatDuration } from '../metier/dates';
 import { Badge, IconTile } from './ui';
 
 /** Ligne du journal : titre, horaires, outils, projet et catégorie. */

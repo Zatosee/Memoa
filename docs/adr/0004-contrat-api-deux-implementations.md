@@ -1,25 +1,22 @@
-# ADR 0004 — Un contrat d'accès aux données avec deux implémentations
+# ADR 0004 — Un mode en ligne et un mode démo
 
 **Statut :** acceptée
 
-## Contexte
+## Le problème
 
-L'application doit pouvoir être essayée sans créer de projet Supabase (démonstration, correction, développement hors ligne). Les pages ne doivent pas savoir d'où viennent les données.
+Il fallait pouvoir essayer Memoa sans créer de projet Supabase, et que les pages ne sachent pas d'où viennent les données.
 
-## Décision
+## La décision
 
-Définir une interface TypeScript **`Api`** (`src/lib/api.ts`) qui décrit toutes les opérations (comptes, activités, projets, synthèses, partages). Deux implémentations la respectent : `supabaseApi.ts` (en ligne, via l'API REST) et `demoApi.ts` (données dans le `localStorage`). Le choix est fait une fois au démarrage, selon la présence des variables `VITE_SUPABASE_*`.
+Un **contrat** (`src/lib/api.ts`) décrit toutes les opérations. Deux versions le respectent : `supabaseApi.ts` (en ligne, via l'API) et `demoApi.ts` (données dans le navigateur). Le choix se fait au démarrage.
 
-## Alternatives envisagées
+## Pourquoi pas autre chose ?
 
-| Option | Pourquoi elle n'a pas été retenue |
-| --- | --- |
-| Mode démo par des données factices dans les pages | Mélange l'affichage et les données, et le code de démonstration se retrouve partout. |
-| Une seule implémentation en ligne | Impossible de tester l'application sans compte Supabase. |
+- **Des fausses données dans les pages** : mélange l'affichage et les données.
+- **Seulement le mode en ligne** : impossible d'essayer sans compte.
 
 ## Conséquences
 
-- Les pages sont indépendantes du stockage : c'est la frontière entre l'interface et la couche de données.
-- Le mode démo permet d'essayer l'application et de vérifier les règles du contrat sans base de données.
+- Les pages sont indépendantes du stockage.
 - Chaque nouvelle opération doit être écrite deux fois.
-- En mode démo, un lien de partage ne s'ouvre que dans le navigateur qui l'a créé.
+- En mode démo, un lien de partage ne marche que dans le même navigateur.

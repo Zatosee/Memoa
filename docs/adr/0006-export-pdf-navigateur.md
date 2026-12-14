@@ -1,23 +1,21 @@
-# ADR 0006 — Export PDF généré dans le navigateur avec jsPDF
+# ADR 0006 — Le PDF est créé dans le navigateur avec jsPDF
 
 **Statut :** acceptée
 
-## Contexte
+## Le problème
 
-L'utilisateur doit pouvoir joindre sa synthèse à un e-mail ou à son rapport (US11).
+L'utilisateur doit pouvoir joindre sa synthèse à un e-mail ou à un rapport.
 
-## Décision
+## La décision
 
-Générer le PDF **dans le navigateur** avec **jsPDF** (`src/lib/pdf.ts`), au format A4 : bandeau, période, auteur, indicateurs, barres de répartition par catégorie, texte.
+Le PDF est généré **dans le navigateur** avec **jsPDF** (`src/lib/pdf.ts`), au format A4.
 
-## Alternatives envisagées
+## Pourquoi pas autre chose ?
 
-| Option | Pourquoi elle n'a pas été retenue |
-| --- | --- |
-| Génération côté serveur (Puppeteer) | Rendu fidèle, mais lourd pour une fonction serverless et plus lent. |
-| Impression du navigateur | Aucune maîtrise de la mise en page. |
+- **PDF côté serveur** : lourd et plus lent.
+- **Imprimer la page** : pas de contrôle sur la mise en page.
 
 ## Conséquences
 
-- Aucun serveur sollicité, export instantané.
-- Mise en page écrite à la main (coordonnées), plus longue à faire évoluer.
+- Export instantané, sans serveur.
+- La mise en page est écrite à la main, donc plus longue à modifier.

@@ -1,7 +1,7 @@
 import { BookOpen, CalendarDays, FileText, Folder, Plus, Sparkles } from 'lucide-preact';
 import { useStore } from '../lib/store';
-import { addDays, durationMin, formatDuration, fromISO, startOfWeek, today } from '../lib/dates';
-import { calculerStats } from '../lib/synthesis';
+import { addDays, durationMin, formatDuration, fromISO, startOfWeek, today } from '../metier/dates';
+import { calculerStats } from '../metier/synthese';
 import { ActivityRow } from '../components/ActivityRow';
 import { Empty, PageTitle, StatCard } from '../components/ui';
 

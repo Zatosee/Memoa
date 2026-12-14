@@ -1,23 +1,21 @@
-# ADR 0007 — Dates et heures manipulées comme des chaînes de caractères
+# ADR 0007 — Les dates sont des textes « AAAA-MM-JJ »
 
 **Statut :** acceptée
 
-## Contexte
+## Le problème
 
-Une activité a lieu un jour donné, à des heures locales. Convertir en horodatages JavaScript provoque des décalages de fuseau (une activité du lundi qui s'affiche le dimanche).
+Transformer les dates en objets JavaScript provoque des décalages de fuseau horaire (une activité du lundi peut s'afficher le dimanche).
 
-## Décision
+## La décision
 
-Les dates sont des chaînes **`AAAA-MM-JJ`** et les heures des chaînes **`HH:MM`**, en base comme dans le code (`src/lib/dates.ts`). Les calculs passent par des dates locales construites explicitement.
+Les dates sont des textes **`AAAA-MM-JJ`** et les heures des textes **`HH:MM`**, en base comme dans le code (`src/metier/dates.ts`).
 
-## Alternatives envisagées
+## Pourquoi pas autre chose ?
 
-| Option | Pourquoi elle n'a pas été retenue |
-| --- | --- |
-| Objets Date / horodatages UTC | Source classique d'erreurs de fuseau. |
-| Bibliothèque de dates (date-fns, Day.js) | Utile, mais une dépendance de plus pour une dizaine de fonctions. |
+- **Objets Date** : source classique d'erreurs de fuseau.
+- **Une bibliothèque de dates** : une dépendance de plus pour une dizaine de fonctions.
 
 ## Conséquences
 
-- Aucun décalage de fuseau ; deux dates se comparent par simple comparaison de texte.
-- Fonctions de dates à maintenir soi-même, d'où leurs tests (`tests/dates.test.ts`).
+- Aucun décalage de fuseau.
+- Les fonctions de dates sont à maintenir soi-même, d'où leurs tests.

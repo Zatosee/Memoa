@@ -1,7 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Activite, ActiviteInput } from '../../../src/lib/types.js';
+import type { Activite, ActiviteInput } from '../../../src/metier/types.js';
 import { HttpError, json, noContent, readBody, type Router } from '../http.js';
 import { authed, unwrap } from '../supabase.js';
+import { LIMITES, MESSAGES, heuresValides } from '../../../src/metier/regles.js';
 import { CATEGORIES, choix, date, dateQuery, heure, idParam, invalide, listeTextes, texte, uuidOuNull } from '../validation.js';
 
 // Une activité est renvoyée avec ses outils sous forme de liste de noms ;
@@ -26,13 +27,13 @@ function parse(b: Record<string, unknown>): ActiviteInput {
     projet_id: uuidOuNull(b, 'projet_id'),
     date: date(b, 'date'),
     titre: texte(b, 'titre', { requis: true }),
-    description: texte(b, 'description', { max: 5000 }),
+    description: texte(b, 'description', { max: LIMITES.description }),
     heure_debut: heure(b, 'heure_debut'),
     heure_fin: heure(b, 'heure_fin'),
     categorie: choix(b, 'categorie', CATEGORIES),
     outils: listeTextes(b, 'outils'),
   };
-  if (a.heure_fin <= a.heure_debut) throw invalide("L'heure de fin doit être après l'heure de début.");
+  if (!heuresValides(a.heure_debut, a.heure_fin)) throw invalide(MESSAGES.heures);
   return a;
 }
 

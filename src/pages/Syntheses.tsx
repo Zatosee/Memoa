@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { BookOpen, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, Copy, Download, Link2, Mail, Save, Share2, Sparkles, Wrench } from 'lucide-preact';
 import { useStore } from '../lib/store';
 import { api } from '../lib/api';
-import type { Synthese, TypePeriode } from '../lib/types';
+import type { Synthese, TypePeriode } from '../metier/types';
 import { CATEGORIES } from '../lib/categories';
-import { formatDateTime, formatDuration, today } from '../lib/dates';
-import { PERIODES, bornesPeriode, calculerStats, decalerPeriode, libellePeriode, redigerSynthese } from '../lib/synthesis';
+import { formatDateTime, formatDuration, today } from '../metier/dates';
+import { PERIODES, bornesPeriode, calculerStats, decalerPeriode, libellePeriode, redigerSynthese } from '../metier/synthese';
 import { exporterPdf } from '../lib/pdf';
 import { ErrorText, Field, IconTile, Modal, PageTitle, ProgressBar, StatCard, Tabs } from '../components/ui';
 

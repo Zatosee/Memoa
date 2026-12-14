@@ -1,6 +1,6 @@
 import type { Api } from './api';
-import type { Activite, Categorie, Profil, Projet, Session, Synthese } from './types';
-import { addDays, startOfWeek, today } from './dates';
+import type { Activite, Categorie, Profil, Projet, Session, Synthese } from '../metier/types';
+import { addDays, startOfWeek, today } from '../metier/dates';
 
 // Mode démo : toutes les données restent dans le navigateur (localStorage).
 // Il permet de tester Memoa sans projet Supabase ; un lien de partage n'y

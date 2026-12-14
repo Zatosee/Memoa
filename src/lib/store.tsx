@@ -1,7 +1,7 @@
 import { createContext, type ComponentChildren } from 'preact';
 import { useCallback, useContext, useEffect, useMemo, useState } from 'preact/hooks';
 import { api } from './api';
-import type { Activite, ActiviteInput, Profil, Projet, ProjetInput, Session, Synthese } from './types';
+import type { Activite, ActiviteInput, Profil, Projet, ProjetInput, Session, Synthese } from '../metier/types';
 
 // État partagé de l'application : session, profil, activités, projets, synthèses.
 
