@@ -1,5 +1,8 @@
 # Memoa
 
+Ce README à été générer par l'intelligence artificielle avec un certains nombres de directive permettant au professeur de retrouver les différentes méthodes de fonctionnement par catégories comme l'api.
+Je tiens également à ajouter que suite à notre oral, j'ai remanié les fichiers afin de mettre toute la couche métier dans un fichier src/métier au lieu de la séparer à droite à gauche.
+
 Memoa est un journal de bord pour les alternants et les stagiaires. On note ses missions chaque jour, puis Memoa génère une synthèse (jour, semaine, mois ou année) qu'on peut relire, exporter en PDF ou partager à son tuteur.
 
 Projet personnel de développement logiciel – Steve Saissac.
